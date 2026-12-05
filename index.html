@@ -49,7 +49,14 @@
     nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
     .brand .dot { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 14px; }
-    nav.top ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+    .brand .role { font-weight: 500; font-size: 14px; color: var(--muted); padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--line); }
+    @media (max-width: 760px) { .brand .role { display: none; } }
+    .hello { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-size: 22px; color: var(--ink-2); margin: 0 0 18px; }
+    .hello strong { color: var(--ink); font-weight: 800; }
+    .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1s 2; }
+    @keyframes wave { 0%,60%,100% { transform: rotate(0) } 10%,30% { transform: rotate(14deg) } 20% { transform: rotate(-8deg) } 40% { transform: rotate(-4deg) } 50% { transform: rotate(10deg) } }
+    .title-pill { font-size: 14px; font-weight: 700; color: var(--violet); background: #ebe7f6; border: 1px solid #ddd6f1; padding: 5px 12px; border-radius: 999px; }
+    nav.top ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
     nav.top ul a { text-decoration: none; color: var(--ink-2); }
     nav.top ul a:hover { color: var(--violet); }
     @media (max-width: 760px) { nav.top ul li:not(:last-child) { display: none; } }
@@ -223,7 +230,7 @@
   <nav class="top">
     <div class="wrap">
       <!-- EDIT: initials and full name -->
-      <a class="brand" href="#"><span class="dot">PK</span><span>PK</span></a>
+      <a class="brand" href="#"><span class="dot">PK</span><span>PK</span><span class="role">Data Engineer &amp; Agentic AI Developer</span></a>
       <ul>
         <li><a href="#expertise">Expertise</a></li>
         <li><a href="#approach">Approach</a></li>
@@ -237,7 +244,7 @@
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow"><span class="live"></span>Open to data &amp; AI engagements</span>
+        <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm <strong>PK</strong> <span class="title-pill">Data Engineer &amp; Agentic AI Developer</span></p>
         <h1>I turn messy data into <span class="grad-text">intelligent systems.</span></h1>
         <p class="lead">
           Data engineer specialising in reliable pipelines, enterprise data integration, document scanning
@@ -251,6 +258,7 @@
             GitHub
           </a>
         </div>
+        <span class="eyebrow" style="margin:28px 0 0"><span class="live"></span>Open to data &amp; AI engagements</span>
       </div>
 
       <div class="flow" aria-label="From raw data to AI applications">
