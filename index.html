@@ -8,7 +8,7 @@
   <meta name="description" content="Data engineer building data pipelines, enterprise integrations, document scanning and data capture, and agentic AI applications.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Anton&family=Bebas+Neue&family=DM+Serif+Display&family=Unbounded:wght@800&family=Archivo+Black&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #2b3045;
@@ -174,32 +174,97 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips span { padding: 6px 12px; border-radius: 9px; font-size: 14px; font-weight: 600; background: var(--c-soft); color: var(--c); }
 
-    /* featured project */
-    .feature {
-      display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center;
-      background: var(--grad); color: #fff; border-radius: 28px; padding: 52px; position: relative; overflow: hidden;
-      box-shadow: 0 30px 60px -30px rgba(80,90,160,.45);
+    /* ---------- AI Build Shelf (poster reel) ---------- */
+    #work { --glow: var(--violet); position: relative; overflow: hidden; }
+    #work::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; transition: background .8s ease;
+      background:
+        radial-gradient(55% 40% at 50% 62%, color-mix(in srgb, var(--glow) 16%, transparent), transparent 70%),
+        radial-gradient(35% 25% at 12% 8%, color-mix(in srgb, var(--glow) 8%, transparent), transparent 70%),
+        radial-gradient(35% 25% at 88% 8%, color-mix(in srgb, var(--glow) 8%, transparent), transparent 70%);
     }
-    .feature::after {
-      content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,.28), transparent 65%);
+    #work > .wrap { position: relative; }
+    .sh-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 32px; margin-bottom: 26px; }
+    .sh-head .sec-head { margin-bottom: 0; }
+    .sh-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .sh-filters, .sh-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sh-filters button, .sh-tool {
+      font: 600 13px "Plus Jakarta Sans", sans-serif; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center;
+      transition: background .2s, border-color .2s, transform .15s, color .2s;
     }
-    @media (max-width: 860px) { .feature { grid-template-columns: 1fr; padding: 36px; } }
-    .feature .kicker { color: rgba(255,255,255,.85); }
-    .feature h2 { color: #fff; }
-    .feature p { color: rgba(255,255,255,.9); font-size: 18px; margin: 0 0 28px; }
-    .feature .btn { background: var(--surface); color: var(--violet); border-color: var(--surface); }
-    .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
-    .shelf div {
-      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; padding: 16px;
-      font-weight: 600; font-size: 15px; backdrop-filter: blur(4px);
-    }
-    .shelf small { display: block; font-weight: 500; opacity: .8; font-size: 13px; }
+    .sh-filters button:hover, .sh-tool:hover { border-color: var(--k, var(--violet)); }
+    .sh-filters button:active, .sh-tool:active { transform: scale(.96); }
+    .sh-filters .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--k, var(--muted)); }
+    .sh-filters .n { font: 500 11px "JetBrains Mono", monospace; color: var(--muted); }
+    .sh-filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .sh-filters button[aria-pressed="true"] .n { color: inherit; opacity: .65; }
+    .sh-tool[aria-pressed="true"] { border-color: var(--violet); color: var(--violet); background: #ebe7f6; }
+    #work button:focus-visible, .sh-stage:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
 
-    .more { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 22px; }
-    .more a { text-decoration: none; }
-    .more .card h3 { font-size: 18px; }
-    .more .go { font-weight: 700; font-size: 14px; color: var(--c); }
+    .sh-stage {
+      position: relative; height: var(--stageH, 600px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+      outline: none; overflow: hidden; border-radius: 22px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .sh-stage.grabbing { cursor: grabbing; }
+    .sh-floor { position: absolute; left: 50%; bottom: 4px; width: min(820px, 90%); height: 36px; transform: translateX(-50%);
+      background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%); filter: blur(10px); transition: background .8s; }
+
+    .poster {
+      position: absolute; left: 50%; bottom: var(--base, 24px); width: var(--pw, 170px); aspect-ratio: 2/3; margin-left: calc(var(--pw, 170px) / -2);
+      border-radius: 12px; overflow: hidden; container-type: inline-size; will-change: transform, opacity; transform-origin: 50% 100%;
+      box-shadow: 0 16px 34px -10px rgba(60,50,30,.35), 0 0 0 1px rgba(255,255,255,.35); background: var(--p-bg); color: #fff; cursor: pointer;
+    }
+    .poster.sel { box-shadow: 0 22px 48px -12px rgba(60,50,30,.45), 0 0 0 3px var(--surface), 0 0 0 5px var(--k), 0 0 40px color-mix(in srgb, var(--k) 45%, transparent); }
+    .poster .art { position: absolute; inset: 0; background: var(--p-art); }
+    .poster .grain { position: absolute; inset: 0; opacity: .18; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .poster .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.22) 0%, transparent 26%, transparent 46%, rgba(20,18,30,.72) 100%); }
+    .poster .glyph { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%); font-size: 44cqi; line-height: 1; opacity: .92; filter: drop-shadow(0 6px 16px rgba(0,0,0,.3)); }
+    .poster .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.25) 45%, transparent 60%); transform: translateX(var(--shine, -120%)); transition: transform .9s ease; pointer-events: none; }
+    .poster.sel .shine { --shine: 120%; }
+    .poster .in { position: absolute; inset: 0; padding: 7cqi 7cqi 6cqi; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .poster .credit { font: 500 4.4cqi "JetBrains Mono", monospace; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+    .poster .genre { display: inline-block; margin: 0 auto 3cqi; font: 600 4.2cqi "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; padding: 1cqi 3cqi; border: 1px solid rgba(255,255,255,.6); border-radius: 3px; }
+    .poster .ttl { font-size: var(--ts, 15cqi); line-height: .95; text-wrap: balance; text-shadow: 0 3px 14px rgba(0,0,0,.4); }
+    .poster .bill { margin-top: 3cqi; font: 500 3.6cqi "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; opacity: .85; line-height: 1.35; border-top: 1px solid rgba(255,255,255,.35); padding-top: 2.5cqi; }
+    .f-agent { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; }
+    .f-erate { font-family: "DM Serif Display", Georgia, serif; }
+    .f-rag   { font-family: "Unbounded", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+    .f-app   { font-family: "Bebas Neue", "Arial Narrow", sans-serif; letter-spacing: .03em; }
+    .f-data  { font-family: "Archivo Black", "Arial Black", sans-serif; letter-spacing: -.01em; }
+
+    .sh-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; }
+    .sh-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s, transform .15s; }
+    .sh-arrow:hover { background: var(--ink); color: var(--bg); }
+    .sh-arrow:active { transform: scale(.9); }
+    .sh-reel { font: 500 14px "JetBrains Mono", monospace; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 90px; text-align: center; }
+    .sh-reel b { color: var(--ink); font-weight: 500; }
+    .sh-ticks { display: flex; gap: 5px; justify-content: center; margin: 12px auto 0; }
+    .sh-ticks button { width: 12px; height: 10px; padding: 0; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--muted) 35%, transparent); cursor: pointer; transition: background .3s, transform .3s; }
+    .sh-ticks button.on { background: var(--k); transform: scaleY(1.8); }
+
+    .sh-now {
+      display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 20px 40px; align-items: start;
+      margin-top: 30px; padding: 30px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); border-top: 4px solid var(--k, var(--violet)); min-height: 210px;
+    }
+    @media (max-width: 760px) { .sh-now { grid-template-columns: 1fr; padding: 24px; } }
+    .sh-now .label { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--k, var(--violet)); }
+    .sh-now h3 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.05; letter-spacing: -.025em; margin: 8px 0 12px; font-weight: 800; text-wrap: balance; }
+    .sh-now h3 .w { display: inline-block; animation: sh-rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 70ms); }
+    @keyframes sh-rise { from { opacity: 0; transform: translateY(60%) rotate(4deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    .sh-now p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 60ch; }
+    .sh-fade { animation: sh-fade .7s ease both; animation-delay: var(--d, .15s); }
+    @keyframes sh-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .sh-now dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 15px; }
+    .sh-now dt { font: 600 11px "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+    .sh-now dd { margin: 0; min-width: 0; color: var(--ink); }
+    .sh-cast { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sh-cast span { font: 600 12.5px "Plus Jakarta Sans", sans-serif; padding: 3px 10px; border-radius: 8px; background: color-mix(in srgb, var(--k) 14%, var(--surface)); color: color-mix(in srgb, var(--k) 75%, var(--ink)); }
+    .sh-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { .sh-now h3 .w, .sh-fade { animation: none; } .poster .shine { transition: none; } }
 
     /* contact */
     .contact {
@@ -428,39 +493,34 @@
 
   <section id="work" class="soft">
     <div class="wrap">
-      <div class="feature">
-        <div style="position:relative;z-index:1">
-          <span class="kicker">// featured</span>
+      <div class="sh-head">
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="kicker">// featured · PK Studios presents</span>
           <h2>PK's AI Build Shelf</h2>
-          <p>A hands-on collection of the apps, agents and tools I've built with AI — each one a real, working build.</p>
-          <a class="btn" href="ai-build-shelf.html">Explore the shelf →</a>
-        </div>
-        <div class="shelf" aria-hidden="true">
-          <div>AI Agents<small>Tool-using workflows</small></div>
-          <div>Data Apps<small>Pipelines &amp; dashboards</small></div>
-          <div>Doc Capture<small>Scan → structured data</small></div>
-          <div>Prototypes<small>Idea → app, fast</small></div>
+          <p>Ten of my favourite builds with Claude, LangGraph and FastAPI. Spin the reel: drag, use the arrows, or click a poster.</p>
         </div>
       </div>
 
-      <!-- EDIT: replace with your real projects and links -->
-      <div class="more">
-        <a class="card c-blue" href="#">
-          <h3>Enterprise integration hub</h3>
-          <p>Describe a pipeline or integration project and the impact it had.</p>
-          <span class="go">View project →</span>
-        </a>
-        <a class="card c-pink" href="#">
-          <h3>Intelligent document capture</h3>
-          <p>Describe a scanning / extraction project and what it automated.</p>
-          <span class="go">View project →</span>
-        </a>
-        <a class="card c-cyan" href="#">
-          <h3>Agentic AI assistant</h3>
-          <p>Describe an AI agent or app you built and who uses it.</p>
-          <span class="go">View project →</span>
-        </a>
+      <div class="sh-bar">
+        <div class="sh-filters" id="shFilters" role="group" aria-label="Filter projects by category"></div>
+        <div class="sh-tools">
+          <button class="sh-tool" id="shAuto" type="button" aria-pressed="true">Auto-play</button>
+          <button class="sh-tool" id="shShuffle" type="button">Surprise me</button>
+        </div>
       </div>
+
+      <div class="sh-stage" id="shStage" tabindex="0" aria-label="Project reel. Use left and right arrow keys to move.">
+        <div class="sh-floor"></div>
+      </div>
+
+      <div class="sh-nav">
+        <button class="sh-arrow" id="shPrev" type="button" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="sh-reel" id="shReel"></div>
+        <button class="sh-arrow" id="shNext" type="button" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="sh-ticks" id="shTicks" aria-hidden="true"></div>
+
+      <div class="sh-now" id="shNow" aria-live="polite"></div>
     </div>
   </section>
 
@@ -488,6 +548,168 @@
     </div>
   </footer>
 
+  <script>
+  /* PK's AI Build Shelf — poster reel. Colours follow the page palette. */
+  (function () {
+    const CATS = {
+      agent: { label: "Multi-Agent",       color: "#c26784", genre: "Ensemble Action", hues: ["#5b3344", "#c26784", "#f2d2dc"] },
+      erate: { label: "E-Rate",            color: "#3f9aa0", genre: "Civic Drama",     hues: ["#24504f", "#4aaab0", "#cdeaea"] },
+      rag:   { label: "RAG & Search",      color: "#7466d4", genre: "Mystery",         hues: ["#35305e", "#7466d4", "#dcd7f3"] },
+      app:   { label: "Apps",              color: "#5a8fd0", genre: "Feel-Good",       hues: ["#2b3f5c", "#5a8fd0", "#d4e2f3"] },
+      data:  { label: "Data & Dashboards", color: "#b9883e", genre: "Documentary",     hues: ["#5a4422", "#c79343", "#f3e3c4"] }
+    };
+    // EDIT: the 10 featured projects
+    const P = [
+      { n: "No Coffee Breaks Inc.", c: "agent", d: "2026-10", g: "☕", t: "A virtual company of role-based AI agents (CEO, HR, CTO, devs, testers) that runs each engagement through an AI development lifecycle with four client approval gates.", s: ["LangGraph", "Python", "StateGraph"] },
+      { n: "Auto-Approval Orchestrator", c: "erate", d: "2026-05", g: "✅", t: "Production-style multi-agent E-Rate FRN review that streams each agent's decision to a review queue UI.", s: ["LangGraph", "FastAPI", "Postgres", "React", "SSE"] },
+      { n: "E-rate Policy Copilot", c: "rag", d: "2026-05", g: "📚", t: "Answers E-Rate policy questions with retrieval-augmented generation over USAC and FCC documents.", s: ["FastAPI", "ChromaDB", "Claude", "Railway"] },
+      { n: "E-Rate Data Loader", c: "data", d: "2026-04", g: "🗄️", t: "Loads Form 470, FRN, line-item and invoice data from USAC Open Data into Postgres, keeping the latest version of every form.", s: ["Python", "Postgres", "USAC Open Data"] },
+      { n: "Resume Shortlist", c: "agent", d: "2026-06", g: "📄", t: "Multi-agent pipeline that parses PDF and Word resumes and shortlists candidates against a role.", s: ["LangGraph", "Claude", "FastAPI", "Railway"] },
+      { n: "Tripmates", c: "app", d: "2026-09", g: "✈️", t: "Group trip planner with shared itineraries, votes on flights, hotels and food, and an AI trip assistant called Macha.", s: ["Expo", "React Native", "Supabase", "Claude API"] },
+      { n: "E-Rate AI Assist", c: "erate", d: "2026-04", g: "🔌", t: "Chat with a live E-Rate Postgres database through an MCP server.", s: ["Next.js", "Claude SDK", "MCP", "Postgres"] },
+      { n: "Plasma Inventory Command Center", c: "data", d: "2026-07", g: "🩸", t: "Six dashboard screens, from manufacturing to patient fulfilment, served as Flask microservices behind one Nginx gateway.", s: ["Flask", "Nginx", "Postgres", "Docker"] },
+      { n: "Code Review Agent", c: "agent", d: "2026-05", g: "🛡️", t: "Reviews pull-request diffs for bugs, security and style in parallel nodes, and posts reviews to GitHub or GitLab.", s: ["LangGraph", "Python", "GitHub API"] },
+      { n: "Vectorless RAG", c: "rag", d: "2026-05", g: "🔎", t: "Document Q&A that retrieves by chunking and reasoning over text, with no vector database.", s: ["FastAPI", "Python", "Claude"] }
+    ];
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const fmt = d => { const [y, m] = d.split("-"); return MONTHS[+m - 1] + " " + y; };
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function hash(s) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+    function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+    function art(p) {
+      const r = rng(hash(p.n)), [d, m, l] = CATS[p.c].hues, a = Math.round(r() * 360);
+      const blobs = [0, 1, 2].map(i => `radial-gradient(${30 + r() * 40}% ${25 + r() * 35}% at ${10 + r() * 80}% ${10 + r() * 60}%, ${[l, m, m][i]}${i ? "cc" : "99"}, transparent 70%)`).join(",");
+      const rings = `repeating-radial-gradient(circle at ${20 + r() * 60}% ${30 + r() * 40}%, transparent 0 ${14 + r() * 10}px, rgba(255,255,255,.08) ${15 + r() * 10}px ${17 + r() * 10}px)`;
+      return { bg: d, art: `${blobs},${rings},linear-gradient(${a}deg, ${d}, ${m} 140%)` };
+    }
+
+    const $ = id => document.getElementById(id);
+    const section = $("work"), stage = $("shStage"), now = $("shNow"), reel = $("shReel"), ticks = $("shTicks");
+    let list = [], els = [], pos = 0, target = 0, vel = 0, active = "all", lastSel = -1;
+
+    function build() {
+      els.forEach(e => e.remove());
+      list = P.filter(p => active === "all" || p.c === active);
+      els = list.map((p, i) => {
+        const cat = CATS[p.c], a = art(p), e = document.createElement("div");
+        e.className = "poster"; e.dataset.i = i;
+        e.style.setProperty("--k", cat.color); e.style.setProperty("--p-bg", a.bg); e.style.setProperty("--p-art", a.art);
+        const len = p.n.length; e.style.setProperty("--ts", (len <= 10 ? 18 : len <= 15 ? 14.5 : len <= 20 ? 12 : 10.5) + "cqi");
+        e.innerHTML = `<div class="art"></div><div class="glyph" aria-hidden="true">${p.g}</div><div class="grain"></div><div class="shade"></div><div class="shine"></div>
+          <div class="in"><div class="credit">PK Studios · ${p.d.slice(0, 4)}</div>
+          <div><span class="genre">${cat.genre}</span><div class="ttl f-${p.c}">${esc(p.n)}</div>
+          <div class="bill">Starring ${esc(p.s.slice(0, 3).join(" · "))}</div></div></div>`;
+        stage.appendChild(e); return e;
+      });
+      ticks.innerHTML = list.map((p, i) => `<button type="button" data-i="${i}" style="--k:${CATS[p.c].color}" tabindex="-1"></button>`).join("");
+      const old = stage.querySelector(".sh-empty"); if (old) old.remove();
+      if (!list.length) stage.insertAdjacentHTML("beforeend", '<div class="sh-empty">No projects in this category.</div>');
+      pos = 0; target = 0; lastSel = -1;
+      if (!RM) pos = -list.length / 2 + 1;
+      layout();
+    }
+
+    let R = 470, STEP = 17, PW = 170, BASE = 24, VIS = 4;
+    const mod = (a, n) => ((a % n) + n) % n;
+    function measure() {
+      const w = stage.clientWidth;
+      PW = w < 520 ? Math.max(118, w * 0.32) : w < 900 ? 150 : 170;
+      R = w < 520 ? w * 0.62 : Math.min(520, w * 0.4);
+      STEP = w < 520 ? 28 : w < 900 ? 20 : 17;
+      VIS = Math.floor(84 / STEP);
+      const rise = R * (1 - Math.cos(VIS * STEP * Math.PI / 180));
+      const H = Math.round(PW * 1.5 * 1.22 + rise * 0.58 + BASE - 40);
+      stage.style.setProperty("--stageH", H + "px"); stage.style.setProperty("--pw", PW + "px"); stage.style.setProperty("--base", BASE + "px");
+    }
+    function layout() {
+      const n = list.length;
+      els.forEach((e, i) => {
+        let o = mod(i - pos, n); if (o >= n / 2) o -= n; const ao = Math.abs(o);
+        if (ao > VIS + 1) { e.style.visibility = "hidden"; return; }
+        e.style.visibility = "visible";
+        const th = o * STEP * Math.PI / 180;
+        const x = R * Math.sin(th), y = -R * (1 - Math.cos(th));
+        const s = Math.max(.55, 1.22 - ao * .13);
+        const op = ao > VIS ? Math.max(0, VIS + 1 - ao) : 1;
+        e.style.transform = `translate(${x}px,${y}px) rotate(${-o * STEP}deg) scale(${s})`;
+        e.style.opacity = op * (ao < .5 ? 1 : Math.max(.5, 1 - ao * .1));
+        e.style.zIndex = 100 - Math.round(ao * 10);
+        e.style.filter = ao < .5 ? "none" : `saturate(${Math.max(.6, 1 - ao * .1)}) brightness(${Math.max(.8, 1 - ao * .05)})`;
+      });
+      const sel = n ? mod(Math.round(pos), n) : -1;
+      if (sel !== lastSel && sel >= 0 && Math.abs(pos - target) < 0.6) select(sel);
+    }
+    function select(i) {
+      lastSel = i; const p = list[i], cat = CATS[p.c];
+      els.forEach((e, j) => e.classList.toggle("sel", j === i));
+      [...ticks.children].forEach((b, j) => b.classList.toggle("on", j === i));
+      reel.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(list.length).padStart(2, "0")}`;
+      section.style.setProperty("--glow", cat.color);
+      now.style.setProperty("--k", cat.color);
+      now.innerHTML = `<div><div class="label sh-fade" style="--d:0s">Now showing · ${cat.label}</div>
+        <h3>${p.n.split(" ").map((w, k) => `<span class="w" style="--i:${k}">${esc(w)}</span>`).join(" ")}</h3>
+        <p class="sh-fade" style="--d:.25s">${esc(p.t)}</p></div>
+        <div class="sh-fade" style="--d:.4s"><dl>
+          <dt>Released</dt><dd>${fmt(p.d)}</dd>
+          <dt>Genre</dt><dd>${cat.genre}</dd>
+          <dt>Starring</dt><dd><div class="sh-cast">${p.s.map(s => `<span>${esc(s)}</span>`).join("")}</div></dd>
+        </dl></div>`;
+    }
+
+    let dragging = false;
+    function tick() {
+      if (!dragging) { const k = RM ? 1 : 0.14, diff = target - pos; pos = Math.abs(diff) < 0.001 ? target : pos + diff * k; }
+      layout(); requestAnimationFrame(tick);
+    }
+    function go(i) { const n = list.length; if (!n) return; const cur = mod(Math.round(target), n); let d = mod(i - cur, n); if (d > n / 2) d -= n; target = Math.round(target) + d; }
+    function step(d) { if (list.length) target = Math.round(target) + d; }
+
+    let sx = 0, sp = 0, lx = 0, lt = 0, moved = false;
+    stage.addEventListener("pointerdown", e => { if (!list.length) return; dragging = true; moved = false; sx = lx = e.clientX; lt = performance.now(); sp = pos; vel = 0; stage.classList.add("grabbing"); stage.setPointerCapture(e.pointerId); pauseAuto(); });
+    stage.addEventListener("pointermove", e => { if (!dragging) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true;
+      const per = R * STEP * Math.PI / 180; pos = sp - dx / per; const t = performance.now(); vel = (e.clientX - lx) / Math.max(1, t - lt); lx = e.clientX; lt = t; });
+    stage.addEventListener("pointerup", e => { if (!dragging) return; dragging = false; stage.classList.remove("grabbing");
+      if (!moved) { const el = document.elementFromPoint(e.clientX, e.clientY)?.closest(".poster"); if (el) go(+el.dataset.i); else target = Math.round(pos); return; }
+      const per = R * STEP * Math.PI / 180; target = Math.round(pos - vel * 180 / per); });
+    stage.addEventListener("pointercancel", () => { dragging = false; stage.classList.remove("grabbing"); target = Math.round(pos); });
+    // horizontal scroll (trackpad) spins the reel; vertical scroll keeps scrolling the page
+    let wAcc = 0, wT = 0;
+    stage.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); pauseAuto();
+      wAcc += e.deltaX; const t = performance.now(); if (Math.abs(wAcc) > 40 && t - wT > 90) { step(Math.sign(wAcc)); wAcc = 0; wT = t; } }, { passive: false });
+    stage.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); pauseAuto(); step(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); pauseAuto(); step(-1); } });
+    $("shPrev").onclick = () => { pauseAuto(); step(-1); };
+    $("shNext").onclick = () => { pauseAuto(); step(1); };
+    ticks.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pauseAuto(); go(+b.dataset.i); } });
+    $("shShuffle").onclick = () => { pauseAuto(); if (list.length < 2) return; let i; do { i = Math.floor(Math.random() * list.length); } while (i === lastSel); go(i); };
+
+    stage.addEventListener("pointermove", e => { if (dragging || RM) return; const el = els[lastSel]; if (!el) return; const r = el.getBoundingClientRect();
+      const inside = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+      el.querySelector(".in").style.transform = inside ? `translate(${((e.clientX - r.left) / r.width - .5) * 8}px,${((e.clientY - r.top) / r.height - .5) * 8}px)` : ""; });
+
+    const autoBtn = $("shAuto"); let autoOn = !RM, autoT = null, resumeT = null;
+    function setAuto(on) { autoOn = on; autoBtn.setAttribute("aria-pressed", on); clearInterval(autoT); if (on) autoT = setInterval(() => { if (list.length) step(1); }, 3800); }
+    function pauseAuto() { if (!autoOn) return; clearInterval(autoT); clearTimeout(resumeT); resumeT = setTimeout(() => autoOn && setAuto(true), 9000); }
+    autoBtn.onclick = () => { clearTimeout(resumeT); setAuto(!autoOn); };
+
+    const fw = $("shFilters");
+    function chip(key, label, color, n) {
+      const b = document.createElement("button"); b.type = "button"; b.dataset.k = key; b.setAttribute("aria-pressed", key === active);
+      if (color) b.style.setProperty("--k", color);
+      b.innerHTML = `${color ? '<span class="dot"></span>' : ""}${label}<span class="n">${n}</span>`;
+      b.onclick = () => { active = key; fw.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === key)); target = 0; build(); pauseAuto(); };
+      fw.appendChild(b);
+    }
+    chip("all", "All", null, P.length);
+    Object.entries(CATS).forEach(([k, v]) => chip(k, v.label, v.color, P.filter(p => p.c === k).length));
+
+    addEventListener("resize", () => { measure(); layout(); });
+    measure(); build(); setAuto(autoOn);
+    if (RM) pos = target;
+    requestAnimationFrame(tick);
+  })();
+  </script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
