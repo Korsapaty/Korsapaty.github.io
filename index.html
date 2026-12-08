@@ -46,11 +46,7 @@
       background: rgba(244,241,234,.85); backdrop-filter: saturate(1.4) blur(12px);
       border-bottom: 1px solid rgba(230,232,242,.7);
     }
-    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
-    .brand .dot { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 14px; }
-    .brand .role { font-weight: 500; font-size: 14px; color: var(--muted); padding-left: 12px; margin-left: 2px; border-left: 1px solid var(--line); }
-    @media (max-width: 760px) { .brand .role { display: none; } }
+    nav.top .wrap { display: flex; align-items: center; justify-content: flex-end; height: 68px; }
     .hello { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-size: 22px; color: var(--ink-2); margin: 0 0 18px; }
     .hello strong { color: var(--ink); font-weight: 800; }
     .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1s 2; }
@@ -229,8 +225,6 @@
 
   <nav class="top">
     <div class="wrap">
-      <!-- EDIT: initials and full name -->
-      <a class="brand" href="#"><span class="dot">PK</span><span>PK</span><span class="role">Data Engineer &amp; Agentic AI Developer</span></a>
       <ul>
         <li><a href="#expertise">Expertise</a></li>
         <li><a href="#approach">Approach</a></li>
