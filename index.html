@@ -168,11 +168,40 @@
     .steps p { margin: 0; font-size: 15px; color: var(--ink-2); }
 
     /* stack */
-    .stack { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .stack { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
     .stack .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
     .stack h4 { margin: 0 0 14px; font-size: 14px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips span { padding: 6px 12px; border-radius: 9px; font-size: 14px; font-weight: 600; background: var(--c-soft); color: var(--c); }
+
+    /* ---------- Journey ---------- */
+    .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -14px 0 32px; font-size: 14px; font-weight: 600; }
+    .path span { padding: 5px 11px; border-radius: 8px; background: var(--c-soft); color: var(--c); }
+    .path i { font-style: normal; color: var(--muted); }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 30px; right: 30px; top: 21px; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--amber) 33%, var(--violet) 66%, var(--cyan)); opacity: .55; }
+    .stage-node { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1;
+      background: var(--surface); border: 3px solid var(--c); color: var(--c); font: 700 14px "JetBrains Mono", monospace; margin-bottom: 18px; }
+    .era { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); height: calc(100% - 62px); border-top: 4px solid var(--c); }
+    .era .when { font: 600 12px "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+    .era h3 { margin: 6px 0 12px; font-size: 20px; letter-spacing: -.01em; line-height: 1.2; }
+    .era .chips { margin-bottom: 14px; }
+    .era p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+    .era ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14.5px; color: var(--ink-2); }
+    .era li { display: flex; gap: 9px; }
+    .era li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--c); margin-top: 8px; flex: none; }
+    @media (max-width: 1000px) {
+      .timeline { grid-template-columns: 1fr 1fr; }
+      .timeline::before { display: none; }
+    }
+    @media (max-width: 620px) { .timeline { grid-template-columns: 1fr; } .era { height: auto; } }
+    .edge {
+      margin-top: 34px; display: flex; gap: 18px; align-items: center; padding: 22px 26px; border-radius: var(--radius);
+      background: linear-gradient(120deg, #ebe7f6, #e0eeee); border: 1px solid var(--line);
+    }
+    .edge .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); color: #fff; }
+    .edge p { margin: 0; color: var(--ink); font-size: 16.5px; }
 
     /* ---------- AI Build Shelf (poster reel) ---------- */
     #work { --glow: var(--violet); position: relative; overflow: hidden; }
@@ -291,6 +320,7 @@
   <nav class="top">
     <div class="wrap">
       <ul>
+        <li><a href="#journey">Journey</a></li>
         <li><a href="#expertise">Expertise</a></li>
         <li><a href="#approach">Approach</a></li>
         <li><a href="#stack">Stack</a></li>
@@ -306,9 +336,16 @@
         <p class="hello"><span class="wave" aria-hidden="true">👋</span> Hi, I'm <strong>PK</strong> <span class="title-pill">Data Engineer &amp; Agentic AI Developer</span></p>
         <h1>I turn messy data into <span class="grad-text">intelligent systems.</span></h1>
         <p class="lead">
-          Data engineer specialising in reliable pipelines, enterprise data integration, document scanning
-          and data capture — and the <strong>agentic AI applications</strong> that put that data to work.
+          Data engineer with deep roots in <strong>traditional ETL and BI</strong> — Pentaho, Informatica, Cognos and Tableau —
+          now building on <strong>Snowflake and Databricks</strong> and delivering the <strong>agentic AI applications</strong>
+          that put enterprise data to work.
         </p>
+        <div class="path" aria-label="Career path">
+          <span class="c-blue">Pentaho · Informatica</span><i>→</i>
+          <span class="c-amber">Cognos · Tableau</span><i>→</i>
+          <span class="c-violet">Snowflake · Databricks</span><i>→</i>
+          <span class="c-cyan">Agentic AI</span>
+        </div>
         <div class="cta">
           <a class="btn primary" href="#work">See my work →</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -364,7 +401,82 @@
     </div>
   </div>
 
-  <section id="expertise">
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">// my journey</span>
+        <h2>From classic ETL to <span class="grad-text">AI-ready data.</span></h2>
+        <p>I've grown with the data stack — from batch ETL and enterprise reporting to the cloud data platforms and AI agents of today.</p>
+      </div>
+
+      <!-- EDIT: adjust the details to match your experience; add years if you like (e.g. "2012 – 2017") -->
+      <div class="timeline">
+        <div class="c-blue">
+          <div class="stage-node">01</div>
+          <article class="era">
+            <span class="when">Foundation</span>
+            <h3>Traditional ETL &amp; data warehousing</h3>
+            <div class="chips"><span>Pentaho (PDI)</span><span>Informatica PowerCenter</span><span>SQL</span></div>
+            <ul>
+              <li>Designed and built ETL mappings, transformations and workflows</li>
+              <li>Loaded enterprise data warehouses: star schemas, slowly changing dimensions</li>
+              <li>Integrated ERP, CRM, flat files and relational sources</li>
+              <li>Scheduling, error handling and tuning of large batch loads</li>
+            </ul>
+          </article>
+        </div>
+        <div class="c-amber">
+          <div class="stage-node">02</div>
+          <article class="era">
+            <span class="when">Insight</span>
+            <h3>Reporting &amp; business intelligence</h3>
+            <div class="chips"><span>IBM Cognos</span><span>Tableau</span></div>
+            <ul>
+              <li>Built reporting data models and semantic layers</li>
+              <li>Delivered operational reports and executive dashboards</li>
+              <li>Worked with business teams to define KPIs and metrics</li>
+              <li>Reconciled and validated numbers from source to report</li>
+            </ul>
+          </article>
+        </div>
+        <div class="c-violet">
+          <div class="stage-node">03</div>
+          <article class="era">
+            <span class="when">Modernisation</span>
+            <h3>Cloud data platforms</h3>
+            <div class="chips"><span>Snowflake</span><span>Databricks</span><span>Spark</span><span>Python</span></div>
+            <ul>
+              <li>Moved legacy ETL to scalable cloud ELT pipelines</li>
+              <li>Built warehouse and lakehouse models on Snowflake and Databricks</li>
+              <li>Processed large datasets with Spark and Python</li>
+              <li>Optimised performance and cloud cost</li>
+            </ul>
+          </article>
+        </div>
+        <div class="c-cyan">
+          <div class="stage-node">04</div>
+          <article class="era">
+            <span class="when">Today</span>
+            <h3>Data + agentic AI</h3>
+            <div class="chips"><span>Claude</span><span>LangGraph</span><span>FastAPI</span><span>MCP</span></div>
+            <ul>
+              <li>AI agents that query, review and act on governed data</li>
+              <li>RAG assistants over enterprise documents and policies</li>
+              <li>Document scanning and AI-powered data capture</li>
+              <li>AI-assisted development of pipelines and apps</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="edge">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
+        <p><strong>Why it matters:</strong> I understand the legacy pipelines and reports your business already relies on — so I can modernise them onto Snowflake or Databricks and add AI on top, without losing the business logic built up over the years.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise" class="soft">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">// what I do</span>
@@ -446,7 +558,7 @@
     </div>
   </section>
 
-  <section id="approach" class="soft">
+  <section id="approach">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">// how I work</span>
@@ -462,7 +574,7 @@
     </div>
   </section>
 
-  <section id="stack">
+  <section id="stack" class="soft">
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">// toolbox</span>
@@ -477,7 +589,11 @@
         </div>
         <div class="group c-blue">
           <h4>Platforms &amp; integration</h4>
-          <div class="chips"><span>Snowflake</span><span>Databricks</span><span>Azure</span><span>AWS</span><span>Informatica</span><span>SSIS</span><span>REST APIs</span></div>
+          <div class="chips"><span>Snowflake</span><span>Databricks</span><span>Informatica</span><span>Pentaho</span><span>Azure</span><span>AWS</span><span>REST APIs</span></div>
+        </div>
+        <div class="group c-amber">
+          <h4>Reporting &amp; BI</h4>
+          <div class="chips"><span>Tableau</span><span>IBM Cognos</span><span>Dashboards</span><span>KPI design</span></div>
         </div>
         <div class="group c-pink">
           <h4>Scanning &amp; capture</h4>
@@ -491,7 +607,7 @@
     </div>
   </section>
 
-  <section id="work" class="soft">
+  <section id="work">
     <div class="wrap">
       <div class="sh-head">
         <div class="sec-head" style="margin-bottom:0">
